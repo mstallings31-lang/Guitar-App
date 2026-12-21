@@ -1,5 +1,13 @@
 # Guitar Practice Lab
 
+## 0.6.0 — YouTube chord follow-along
+
+- Listen through the microphone while the song plays through speakers. Replay with headphones. The player supplies video time, including seeks and speed changes. Raw audio is not saved.
+- Preview the current and next three different chords. A ball bounces across four beats and a countdown shows when to switch.
+- Estimate major and minor triads and a steady tempo. Unclear beats show a question mark. Correct chords, tap tempo or adjust the first beat. Charts persist by video ID in this browser. A new successful listening pass replaces that video's chart.
+- Scored drills remain separate. Dense mixes, speech, atypical meters, changes of tempo, speaker filtering and input latency can affect results. Four-beat guide and one chord per beat. No real device or live YouTube verification.
+- Run node tests/guide.cjs for spectral and simulated playback checks alongside existing tests.
+
 ## 0.5.1 — December 21, 2026
 
 - Added a collapsible Song Practice panel for YouTube songs, tutorials and backing tracks. Keyless search opens YouTube results; copy a Share link into the app to embed an eligible video.
