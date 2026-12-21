@@ -1,0 +1,31 @@
+# Guitar Practice Lab
+
+## 0.5.0 — December 21, 2026
+
+- Preserve existing single-note, chord, exercise, practice-history and calibration functionality and local storage keys.
+- Added week view with four 25-minute practice plans oriented around rhythm, chord transitions, pentatonics, and syncopation. Timer completion counts separately from microphone scores.
+- Added settings persistence for tempos, exercises, subdivision, click, timing correction, sensitivity, and the personal-model preference.
+- Chord recognition now combines generic and learned estimates conservatively; conflicting models report unclear rather than guessing. Partial samples can support the generic model, and saved training can be disabled without deletion.
+- Improved quiet-signal handling, onset timestamp estimate, chord voting between successive strums, and cancellation of scheduled metronome clicks.
+- Added per-take recording cancellation; replacement keeps the other take and other chords.
+- Chord score now includes missed and unclear strums in its denominator; legacy history displays recognized chord-match counts.
+- Timing correction is accessible in both modes. Fifth-position target locations highlight only frets 5–8. Mobile controls, focus cues and score indicators improved.
+- Tab visibility changes stop scored exercises to avoid counting missed beats while backgrounded.
+- Added dependency-free Node regression tests.
+
+## Test results
+
+Run `STRICT=1 node tests/audio-cases.cjs` and `node tests/behavior.cjs`.
+
+- Simulated 44.1 and 48 kHz harmonic input, multiple decay/level/noise characteristics: 100/100 single-note cases, 110/110 supported open-chord voicings, 12/12 single notes rejected as chords, silence rejected as pitch.
+- 15 behavioral assertions (mock DOM, no microphone): partial training, disagreement handling, fallback, no overconfident guessing, redo controls and preservation/cancel, mode switching, onset assignment, rest counting, scoring, plan, preferences, fretboard.
+- Baseline 0.4.4 passed all original clean-case tests (60 note and 66 chord cases). The larger synthetic suite is not a physical performance benchmark.
+- Real microphone, acoustic/electric guitar, Bluetooth, Android Chrome, metronome leakage and layout remain unverified. Browser launch was unavailable in the local executor. Timing remains an estimate. Strum direction and exact string identity are not measured; open-chord recognition is limited to supported shapes. Saved calibration applies to one guitar/mic setup; disable personal model when switching.
+
+## Prioritized next iterations
+
+1. Collect consented, local physical-guitar test results: all seven chords, quiet strums, rapid changes, metronome interference, acoustic and amp input.
+2. Build a broader, labeled real-guitar test set; evaluate false positives, ambiguity, latency, and chord changes before tuning confidence thresholds.
+3. Move sample-level attack detection into an AudioWorklet and test measured input latency against a calibrated reference; support timing tolerance options and scheduled click isolation.
+4. Add separate guitar/mic calibration profiles and optional backup/export to prevent loss of browser-only history.
+5. Run interactive browser tests on phone and desktop, tune screen layout, and add exercise-specific progression and recommendations based on actual scores.
