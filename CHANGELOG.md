@@ -1,5 +1,15 @@
 # Guitar Practice Lab
 
+## 0.5.1 — December 21, 2026
+
+- Added a collapsible Song Practice panel for YouTube songs, tutorials and backing tracks. Keyless search opens YouTube results; copy a Share link into the app to embed an eligible video.
+- Optional in-app search uses the official YouTube Data API with a user-provided, web-origin-restricted key (not persisted). Handles quota/key failures with a normal YouTube search fallback.
+- Official embedded player controls: play, pause, available playback speeds, manual start/end marks, repeat section, and stop repeat. If an uploader blocks embedding, open the original video.
+- Save up to 100 song entries locally with title, reference video, practice tempo, chord changes and section start/end.
+- Load user-entered 1–16-bar open chord changes into the existing chord trainer. Existing microphone recognition, calibration, history and practice-plan settings preserved. Custom chord changes persist.
+- Headphones recommended; video playback is not automatically synchronized to microphone scoring and the app does not extract, transcribe or download YouTube audio. Video capabilities depend on the video's restrictions and the player's available speeds.
+- Added `node tests/song-practice.cjs` (23 mocked player, search, parsing, loop, persistence and integration checks). Existing 15 behavior checks and 222 synthetic pitch/chord/rejection cases pass. Actual YouTube network playback and Android audio routing remain unverified in the executor.
+
 ## 0.5.0 — December 21, 2026
 
 - Preserve existing single-note, chord, exercise, practice-history and calibration functionality and local storage keys.
