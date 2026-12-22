@@ -1,5 +1,13 @@
 # Guitar Practice Lab
 
+## 0.7.0 — Music stand redesign
+
+- Home, Practice, Learn Songs, Tuner and Progress navigation. Guitar settings keep room level, sensitivity, timing offset and the two trained takes per chord separate for each instrument. Existing samples remain under My guitar.
+- Saved song favorites, recent drill shortcuts, a four-session weekly goal and practice suggestions derived from the latest timing score. History and favorites are shared across profiles on this browser. Older same-day entries without timestamps may have an approximate order.
+- Bigger practice targets, compact controls during scored drills, separate tuner, four synchronized chord diagrams with suggested finger numbers and a full-screen song view. Set the loop before entering full screen. Where native full screen is unavailable the view fills the tab.
+- Progress shows the latest ten drills per mode, oldest first. Select a bar for detail. Accuracy is mint and timing is gold. Song playback and scored exercises remain separate.
+- Tested with Node using tests/interface.cjs, tests/behavior.cjs, tests/guide.cjs, tests/song-practice.cjs and STRICT=1 node tests/audio-cases.cjs. All 64 functional checks and 222 synthetic audio cases passed. Silence rejected. Local WebKit renders included 360, 390 and 412 px portrait widths, 844 and 892 px landscape widths and desktop widths of 1200–1280 px. The player frame was a layout fixture. Live playback, physical microphone accuracy, native full screen and real-phone readability remain device checks.
+
 ## 0.6.0 — YouTube chord follow-along
 
 - Listen through the microphone while the song plays through speakers. Replay with headphones. The player supplies video time, including seeks and speed changes. Raw audio is not saved.
