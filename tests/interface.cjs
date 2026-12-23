@@ -13,7 +13,7 @@ check('Five screen navigation',()=>['home','songs','practice','progress','tuner'
 check('Settings return',()=>{go('practice');$('settingsBtn').onclick();$('closeSet').onclick();return page==='practice'});
 check('Calibration isolation',()=>{go('settings');$('profileName').value='Electric';nameProfile(true);return !learned.G&&$('lat').value==='0'&&LEARN_KEY!=='guitarLab.learn.v1'});
 check('Switch back',()=>{$('lat').value='90';saveInput(.001);switchInstrument('default');return learned.G.length===1&&$('lat').value==='40'});
-check('Restore guitar settings',()=>{switchInstrument(profiles.list[1].id);return $('lat').value==='90'&&roomNoise()===.001});
+check('Restore guitar settings',()=>{switchInstrument(profiles.list.find(p=>p.name==='Electric').id);return $('lat').value==='90'&&roomNoise()===.001});
 check('Favorite and home shortcut',()=>{favoriteButton(songLibrary[0]).onclick();return $('stars').children.length===1});
 check('Recommendations load a drill',()=>{$('suggest').onclick();return page==='practice'&&Number($('bpm').value)===65});
 check('All chord shapes match their triads',()=>chartNames.slice(0,24).every((name,k)=>{const pc=new Set(shapes[name].flatMap((f,i)=>f<0?[]:[(LOW[i]+f)%12]));return pc.size===3&&[0,k<12?4:3,7].every(d=>pc.has((k+d)%12))}));
@@ -22,3 +22,4 @@ check('No duplicate drill launch during session',()=>{active=true;go('songs');ac
 const again=load({storage:[...store]});
 assert.ok(again.run(()=>current().name==='Electric'&&fav.has(songLibrary[0].id)&&roomNoise()===.001&&$('lat').value==='90'));
 console.log('PASS Reload profile and favorite')
+
